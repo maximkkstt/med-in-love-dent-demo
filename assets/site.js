@@ -134,7 +134,7 @@ if (teamFilters) {
     }
     let visible = 0;
     for (const profile of profiles) {
-      profile.hidden = selected.dataset.role !== "" && selected.dataset.role !== profile.dataset.specialty;
+      profile.hidden = selected.dataset.role !== "" && !profile.dataset.specialty.split("|").includes(selected.dataset.role);
       if (!profile.hidden) visible++;
     }
     count.textContent = "Профилей в списке — " + visible;
