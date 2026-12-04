@@ -330,3 +330,43 @@ if (footerBooking) {
   window.addEventListener('pageshow', event => { if (event.persisted) resetFooterBooking(); });
   resetFooterBooking();
 }
+
+const expertSection = document.querySelector('.team-editorial');
+if (expertSection) {
+  const portraits = [...expertSection.querySelectorAll('[data-expert]')];
+  const profiles = [...expertSection.querySelectorAll('[data-expert-profile]')];
+  const controls = expertSection.querySelector('.expert-controls');
+  const rail = expertSection.querySelector('.expert-portraits');
+  const mobile = matchMedia('(max-width: 760px)');
+  let selected = mobile.matches ? 0 : 1;
+  function selectExpert(index, scroll = false) {
+    selected = (index + portraits.length) % portraits.length;
+    portraits.forEach((portrait, i) => portrait.setAttribute('aria-pressed', String(i === selected)));
+    profiles.forEach((profile, i) => { profile.hidden = i !== selected; });
+    expertSection.querySelector('.expert-status').textContent = `${String(selected + 1).padStart(2, '0')} / ${String(portraits.length).padStart(2, '0')}`;
+    if (scroll && mobile.matches) {
+      const left = portraits[selected].getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
+      rail.scrollTo({left, behavior: 'instant'});
+    }
+  }
+  portraits.forEach((portrait, index) => {
+    portrait.setAttribute('role', 'button');
+    portrait.addEventListener('click', event => { event.preventDefault(); selectExpert(index, true); });
+    portrait.addEventListener('keydown', event => {
+      if (event.key === ' ') { event.preventDefault(); selectExpert(index, true); }
+    });
+  });
+  controls.hidden = false;
+  controls.querySelectorAll('button').forEach(button => button.addEventListener('click', () => selectExpert(selected + Number(button.dataset.expertStep), true)));
+  let swipeTimer;
+  rail.addEventListener('scroll', () => {
+    clearTimeout(swipeTimer);
+    swipeTimer = setTimeout(() => {
+      if (!mobile.matches) return;
+      const left = rail.getBoundingClientRect().left;
+      const nearest = portraits.reduce((best, p, i) => Math.abs(p.getBoundingClientRect().left - left) < Math.abs(portraits[best].getBoundingClientRect().left - left) ? i : best, 0);
+      selectExpert(nearest);
+    }, 140);
+  }, {passive: true});
+  selectExpert(selected);
+}
