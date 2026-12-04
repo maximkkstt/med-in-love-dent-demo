@@ -28,3 +28,38 @@
   .footer-details nav .footer-label { grid-column: 1/-1; }
   .footer-bottom { flex-direction: column; gap: 7px; }
 }
+
+/* The form and copy sit just over the top edge of the brand lettering. */
+.footer-invitation { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(32px,5vw,80px); align-items: start; }
+.footer-invitation-copy { grid-column: 2; grid-row: 1; }
+.footer-invitation-copy h2 { font-size: clamp(38px,5vw,76px); font-weight: 650; line-height: .96; letter-spacing: -.065em; }
+.footer-invitation-copy h2 em { font-weight: 400; color: #fff; }
+.footer-invitation-copy p { margin-top: 18px; color: #ccc; font-size: 14px; line-height: 1.5; max-width: 39ch; }
+.footer-form-wrap { grid-column: 1; grid-row: 1; min-width: 0; }
+.footer-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 32px; }
+.footer-fields label { display: grid; gap: 3px; color: #bcbcbc; font-size: 14px; min-width: 0; }
+.footer-fields input, .footer-fields select { color-scheme: dark; display: block; width: 100%; min-width: 0; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid #777; border-radius: 0; background: #101010; color: #fff; font: 400 16px/1.4 Arial,sans-serif; }
+.footer-fields input::placeholder { color: #aaa; }
+.footer-demo-note { color: #bcbcbc; font-size: 12px; line-height: 1.4; margin: 16px 0 18px; max-width: 48ch; }
+.footer-form-wrap .button { background: #fff; color: #101010; border: 0; min-height: 48px; padding-inline: 30px; }
+.footer-form-wrap .button:hover { background: #e8e8e8; }
+.has-invitation .footer-wordmark { position: relative; z-index: 0; margin-top: -52px; padding-top: 0; pointer-events: none; }
+.footer-form-result { min-height: 250px; font-size: 16px; line-height: 1.5; }
+.footer-form-result p { margin-bottom: 15px; }
+.footer-form-result a { white-space: nowrap; text-decoration: underline; }
+.footer-form-result button { min-height: 44px; padding: 8px 0; background: transparent; border: 0; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1000px) and (min-width: 761px) {
+  .footer-fields { gap: 18px; }
+  .has-invitation .footer-wordmark { margin-top: -32px; }
+}
+@media (max-width: 760px) {
+  .footer-invitation { grid-template-columns: minmax(0,1fr); gap: 30px; }
+  .footer-invitation-copy, .footer-form-wrap { grid-column: 1; grid-row: auto; }
+  .footer-invitation-copy h2 { font-size: clamp(38px,8vw,60px); }
+  .footer-invitation-copy p { font-size: 16px; }
+  .footer-fields { gap: 18px 20px; }
+  .has-invitation .footer-wordmark { margin-top: -10px; }
+}
+@media (max-width: 380px) {
+  .footer-fields { grid-template-columns: minmax(0,1fr); }
+}

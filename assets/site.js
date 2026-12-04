@@ -297,3 +297,36 @@ function setupServiceFolio(folio) {
 }
 
 document.querySelectorAll(".service-folio").forEach(setupServiceFolio);
+
+// Footer demonstration: validate in-browser without sending or storing values.
+const footerBooking = document.querySelector('#footer-booking');
+if (footerBooking) {
+  const phone = document.querySelector('#footer-phone');
+  const date = document.querySelector('#footer-date');
+  const result = document.querySelector('#footer-booking-result');
+  function resetFooterBooking() {
+    footerBooking.reset();
+    phone.setCustomValidity('');
+    date.min = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Minsk'}).format(new Date());
+    footerBooking.hidden = false;
+    result.hidden = true;
+  }
+  phone.addEventListener('input', () => phone.setCustomValidity(''));
+  footerBooking.addEventListener('submit', event => {
+    event.preventDefault();
+    const digits = phone.value.replace(/\D/g, '');
+    phone.setCustomValidity(/^[+\d\s()-]+$/.test(phone.value) && digits.length >= 7 && digits.length <= 15 ? '' : 'Введите тестовый номер из 7–15 цифр.');
+    if (!footerBooking.reportValidity()) return;
+    footerBooking.hidden = true;
+    result.hidden = false;
+    result.focus();
+  });
+  document.querySelector('#footer-booking-edit').addEventListener('click', () => {
+    result.hidden = true;
+    footerBooking.hidden = false;
+    document.querySelector('#footer-name').focus();
+  });
+  window.addEventListener('pagehide', resetFooterBooking);
+  window.addEventListener('pageshow', event => { if (event.persisted) resetFooterBooking(); });
+  resetFooterBooking();
+}
