@@ -140,78 +140,25 @@ if (teamFilters) {
     count.textContent = "Профилей в списке — " + visible;
   });
 }
-const booking = document.querySelector("#booking-demo");
+const booking = document.querySelector("#booking-form");
 if (booking) {
   const service = booking.querySelector("#visit-service");
-  const patient = booking.querySelector("#visit-name");
-  const phone = booking.querySelector("#visit-phone");
-  const day = booking.querySelector("#visit-day");
-  const time = booking.querySelector("#visit-time");
-  const preview = document.querySelector("#booking-result");
-  const preferences = booking.querySelector(".booking-preferences");
   const rateNote = booking.querySelector("#selected-rate");
   const rates = JSON.parse(document.querySelector("#booking-rates").textContent);
   const params = new URLSearchParams(location.search);
   const requested = booking.dataset.service || params.get("usluga");
   const item = booking.dataset.item || params.get("poziciya");
-  function selectedPrice() {
-    const group = rates[service.value];
-    if (!group) return null;
-    if (service.value === requested && Object.hasOwn(group, item)) return group[item];
-    return Object.values(group)[0];
-  }
+  if ([...service.options].some(option => option.value === requested)) service.value = requested;
   function showPrice() {
-    const rate = selectedPrice();
+    const group = rates[service.value];
+    const rate = group && (service.value === requested && Object.hasOwn(group, item) ? group[item] : Object.values(group)[0]);
     rateNote.hidden = !rate;
     rateNote.textContent = rate ? rate[0] + " — " + rate[1] + " BYN по прайсу" : "";
+    booking.elements.namedItem("Прайс").value = rateNote.textContent;
   }
   service.addEventListener("change", showPrice);
-  function resetBooking() {
-    booking.reset();
-    preferences.open = false;
-    phone.setCustomValidity("");
-    if (Array.from(service.options).some(option => option.value === requested)) {
-      service.value = requested;
-    }
-    showPrice();
-    day.min = new Intl.DateTimeFormat("sv-SE", {timeZone: "Europe/Minsk"}).format(new Date());
-    for (const field of preview.querySelectorAll("[data-value]")) field.textContent = "";
-    preview.hidden = true;
-    booking.hidden = false;
-  }
-  day.addEventListener("invalid", () => { preferences.open = true; });
-  phone.addEventListener("input", () => phone.setCustomValidity(""));
-  booking.addEventListener("submit", event => {
-    event.preventDefault();
-    const digits = phone.value.replace(/\D/g, "");
-    const validPhone = /^[+\d\s()-]+$/.test(phone.value) && digits.length >= 7 && digits.length <= 15;
-    phone.setCustomValidity(validPhone ? "" : "Введите тестовый номер из 7–15 цифр.");
-    if (!booking.reportValidity()) return;
-    const date = day.valueAsDate;
-    const visitDate = date ? date.toLocaleDateString("ru-BY", {timeZone: "UTC", day: "numeric", month: "long", year: "numeric"}) : "Дата по договорённости";
-    const values = {
-      service: rateNote.hidden ? service.selectedOptions[0].textContent : rateNote.textContent,
-      name: patient.value.trim(),
-      phone: phone.value.trim(),
-      visit: visitDate + " · " + time.value
-    };
-    for (const field of preview.querySelectorAll("[data-value]")) {
-      field.textContent = values[field.dataset.value];
-      field.hidden = !field.textContent;
-      field.previousElementSibling.hidden = field.hidden;
-    }
-    booking.hidden = true;
-    preview.hidden = false;
-    document.querySelector("#result-heading").focus();
-  });
-  document.querySelector("#edit-booking").addEventListener("click", () => {
-    preview.hidden = true;
-    booking.hidden = false;
-    service.focus();
-  });
-  window.addEventListener("pageshow", event => { if (event.persisted) resetBooking(); });
-  window.addEventListener("pagehide", resetBooking);
-  resetBooking();
+  showPrice();
+  booking.querySelector('#visit-day').addEventListener('invalid', () => { booking.querySelector('.booking-preferences').open = true; });
 }
 
 function setupServiceFolio(folio) {
@@ -298,37 +245,30 @@ function setupServiceFolio(folio) {
 
 document.querySelectorAll(".service-folio").forEach(setupServiceFolio);
 
-// Footer demonstration: validate in-browser without sending or storing values.
-const footerBooking = document.querySelector('#footer-booking');
-if (footerBooking) {
-  const phone = document.querySelector('#footer-phone');
-  const date = document.querySelector('#footer-date');
-  const result = document.querySelector('#footer-booking-result');
-  function resetFooterBooking() {
-    footerBooking.reset();
-    phone.setCustomValidity('');
-    date.min = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Minsk'}).format(new Date());
-    footerBooking.hidden = false;
-    result.hidden = true;
-  }
+// Native POST keeps the provider's CAPTCHA and delivery errors visible.
+const bookingScript = document.querySelector('script[src*="/site.js"]');
+for (const form of document.querySelectorAll('#booking-form, #footer-booking')) {
+  const phone = form.querySelector('input[type="tel"]');
+  const date = form.querySelector('input[type="date"]');
+  const service = form.querySelector('select');
+  const submit = form.querySelector('[type="submit"]');
+  const label = submit.innerHTML;
+  date.min = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Minsk'}).format(new Date());
+  form.elements.namedItem('_next').value = new URL('../spasibo/', bookingScript.src).href;
+  // Do not copy URL query parameters: only the page path is needed in the email.
+  form.elements.namedItem('_url').value = location.origin + location.pathname;
   phone.addEventListener('input', () => phone.setCustomValidity(''));
-  footerBooking.addEventListener('submit', event => {
-    event.preventDefault();
+  form.addEventListener('submit', event => {
     const digits = phone.value.replace(/\D/g, '');
-    phone.setCustomValidity(/^[+\d\s()-]+$/.test(phone.value) && digits.length >= 7 && digits.length <= 15 ? '' : 'Введите тестовый номер из 7–15 цифр.');
-    if (!footerBooking.reportValidity()) return;
-    footerBooking.hidden = true;
-    result.hidden = false;
-    result.focus();
+    const valid = /^[+\d\s()-]+$/.test(phone.value) && digits.length >= 7 && digits.length <= 15 && !/^(375)?0+$/.test(digits);
+    phone.setCustomValidity(valid ? '' : 'Введите действующий номер телефона из 7–15 цифр.');
+    if (!form.reportValidity()) { event.preventDefault(); return; }
+    form.elements.namedItem('Услуга').value = service.selectedOptions[0].textContent;
+    submit.disabled = true;
+    submit.textContent = 'Переходим к отправке…';
   });
-  document.querySelector('#footer-booking-edit').addEventListener('click', () => {
-    result.hidden = true;
-    footerBooking.hidden = false;
-    document.querySelector('#footer-name').focus();
-  });
-  window.addEventListener('pagehide', resetFooterBooking);
-  window.addEventListener('pageshow', event => { if (event.persisted) resetFooterBooking(); });
-  resetFooterBooking();
+  window.addEventListener('pageshow', () => { submit.disabled = false; submit.innerHTML = label; });
+  form.hidden = false;
 }
 
 const expertSection = document.querySelector('.team-editorial');

@@ -382,3 +382,5 @@
 @media (max-width: 365px) {
   .top .logo img { width: 86px; }
 }
+
+.booking-trap{display:none!important}.booking-consent{display:flex;align-items:flex-start;gap:10px;margin:18px 0;font-size:12px;line-height:1.5;cursor:pointer}.booking-consent input{flex:0 0 18px;width:18px;height:18px;margin:2px 0;accent-color:#555}.booking-consent a{text-decoration:underline;text-underline-offset:3px}.end-editorial .booking-consent{color:#bcbcbc}.button:disabled{opacity:.65;cursor:wait}
