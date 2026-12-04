@@ -63,16 +63,3 @@
 @media (max-width: 380px) {
   .footer-fields { grid-template-columns: minmax(0,1fr); }
 }
-
-/* The dark footer follows the same bounded composition as the hero and team. */
-@media (min-width: 1602px) {
-  .end-editorial { position: relative; isolation: isolate; background: #fff; }
-  .end-editorial::before {
-    content: ''; position: absolute; z-index: -1; top: 0; bottom: 0;
-    left: 50%; transform: translateX(-50%); width: min(100%,2250px);
-    --wide-fade: clamp(76px,calc((100vw - 1450px) / 2),400px); pointer-events: none;
-    background: linear-gradient(180deg,#fff 0,#f1f1f1 24px,#c6c6c6 62px,#777 104px,#303030 151px,#101010 198px,#101010 100%);
-    -webkit-mask-image: linear-gradient(90deg,transparent 0,rgba(0,0,0,.08) calc(var(--wide-fade) * .25),rgba(0,0,0,.5) calc(var(--wide-fade) * .6),#000 var(--wide-fade),#000 calc(100% - var(--wide-fade)),rgba(0,0,0,.5) calc(100% - var(--wide-fade) * .6),rgba(0,0,0,.08) calc(100% - var(--wide-fade) * .25),transparent 100%);
-    mask-image: linear-gradient(90deg,transparent 0,rgba(0,0,0,.08) calc(var(--wide-fade) * .25),rgba(0,0,0,.5) calc(var(--wide-fade) * .6),#000 var(--wide-fade),#000 calc(100% - var(--wide-fade)),rgba(0,0,0,.5) calc(100% - var(--wide-fade) * .6),rgba(0,0,0,.08) calc(100% - var(--wide-fade) * .25),transparent 100%);
-  }
-}
