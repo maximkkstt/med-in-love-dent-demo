@@ -1,5 +1,6 @@
 /* Editorial team: three portraits and one live biography, without invented credentials. */
-.team-editorial { --team-fade-height: clamp(140px,14vw,210px); position: relative; isolation: isolate; padding: clamp(50px,6vw,96px) 0 0; background: #fff; }
+.home-services { padding-bottom: clamp(20px,2vw,32px); }
+.team-editorial { --team-fade-height: clamp(140px,14vw,210px); position: relative; isolation: isolate; padding: clamp(24px,2.6vw,42px) 0 0; background: #fff; }
 .team-editorial::before { content: ''; position: absolute; inset: 0 0 var(--team-fade-height); z-index: -1; pointer-events: none; background: linear-gradient(180deg,#fff 0%,#fdfdfd 7%,#f7f7f7 17%,#ededed 31%,#d4d4d4 45%,#aaa 58%,#686868 71%,#333 83%,#171717 93%,#101010 100%); }
 .team-editorial > .wrap { padding-bottom: 44px; }
 .team-editorial::after { content: ''; display: block; height: var(--team-fade-height); pointer-events: none; background: linear-gradient(180deg,#101010 0%,#171717 7%,#333 19%,#686868 34%,#aaa 50%,#d4d4d4 65%,#ededed 79%,#f7f7f7 89%,#fdfdfd 96%,#fff 100%); }
@@ -50,7 +51,7 @@
   .expert-tags { margin-block: 18px; }
 }
 @media (max-width: 760px) {
-  .team-editorial { --team-fade-height: 140px; padding: 40px 0 0; }
+  .team-editorial { --team-fade-height: 140px; padding: 28px 0 0; }
   .team-editorial > .wrap { padding-bottom: 28px; }
   .experts-heading { grid-template-columns: 1fr; gap: 18px; margin-bottom: 26px; }
   .experts-eyebrow { padding: 0; font-size: 13px; }
