@@ -311,3 +311,10 @@
   .team-grid .team-caption h3 { line-height: 1.15; }
   .team-grid .doctor-given { font-size: 16px; margin-top: 3px; }
 }
+
+@media (max-width: 365px) {
+  .top .mast { gap: 10px; flex-wrap: nowrap; }
+  .top .logo img { width: 76px; }
+  .top .head-actions { gap: 8px; }
+  .top .head-actions .button { font-size: 12px; padding: 10px 12px; gap: 10px; }
+}
