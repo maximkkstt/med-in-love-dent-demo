@@ -318,3 +318,37 @@
   .top .head-actions { gap: 8px; }
   .top .head-actions .button { font-size: 12px; padding: 10px 12px; gap: 10px; }
 }
+
+/* Keep the iPhone safe area opaque while Safari's browser chrome changes height. */
+@media (max-width: 760px) {
+  :root { --mobile-header-height: 69px; }
+  html { background: #fff; scroll-padding-top: calc(var(--mobile-header-height) + env(safe-area-inset-top,0px) + 12px); }
+  .js body { padding-top: calc(var(--mobile-header-height) + env(safe-area-inset-top,0px)); }
+  .js .top {
+    position: fixed; inset: 0 0 auto; z-index: 50; width: 100%;
+    margin: 0; padding-top: env(safe-area-inset-top,0px);
+    background: #fff; border-bottom: 1px solid #dedede; isolation: isolate;
+  }
+  .js .top::before {
+    content: ''; position: absolute; bottom: 100%; left: 0; right: 0;
+    height: max(24px,env(safe-area-inset-top,0px)); background: #fff; pointer-events: none;
+  }
+  .js .top .mast {
+    display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center;
+    min-height: 0; height: 68px; padding-block: 8px; gap: 10px;
+    width: auto; margin-inline: max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px));
+  }
+  .js .top .head-actions { justify-self: end; gap: 8px; margin: 0; }
+  .js .top .hamb { display: inline-flex; flex: 0 0 44px; }
+  .js .top .head-phone { display: none; }
+  .js .top .main-nav {
+    position: absolute; inset: 100% 0 auto; width: 100%; margin: 0;
+    padding: 10px max(18px,env(safe-area-inset-right,0px)) 16px max(18px,env(safe-area-inset-left,0px));
+    background: #fff; border-bottom: 1px solid #dedede; box-shadow: 0 14px 22px #0000000b;
+    max-height: calc(100vh - var(--mobile-header-height) - env(safe-area-inset-top,0px));
+    max-height: calc(100dvh - var(--mobile-header-height) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+    overflow-y: auto; overscroll-behavior-y: contain;
+  }
+  .js .top .main-nav.open { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+  .js .top .main-nav a { display: flex; align-items: center; min-height: 44px; padding-block: 10px; }
+}
