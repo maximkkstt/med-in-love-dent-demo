@@ -1,0 +1,74 @@
+/* The illustration uses nested transforms, so cursor response and idle motion compose. */
+.hero .tooth-scene {
+  position: absolute; inset: 4% 16% 4% 43%; z-index: 0;
+  display: grid; place-items: center; width: auto; height: auto;
+  aspect-ratio: auto; overflow: visible; background: none;
+  border-radius: 0; mix-blend-mode: normal; mask-image: none;
+  animation: none; perspective: 950px;
+}
+.tooth-parallax {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  transform: rotateX(var(--tooth-x,0deg)) rotateY(var(--tooth-y,0deg));
+  transition: transform 900ms cubic-bezier(.16,1,.3,1);
+  pointer-events: none;
+}
+.tooth-float { width: 100%; height: 92%; }
+.hero .tooth-scene img {
+  position: static; inset: auto; display: block; width: 100%; height: 100%;
+  margin: 0; object-fit: contain; object-position: center;
+  filter: none; mask-image: none; animation: none; transform: none;
+}
+.tooth-shadow {
+  position: absolute; bottom: 1%; left: 28%; width: 44%; height: 6%;
+  border-radius: 50%; background: radial-gradient(ellipse, #31313b26, #31313b00 72%);
+  filter: blur(5px); pointer-events: none;
+}
+.tooth-toggle {
+  position: absolute; right: 4%; bottom: 0; z-index: 2; display: inline-flex;
+  align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px;
+  padding: 8px 12px; border: 1px solid #d6d6d6; border-radius: 30px;
+  background: #ffffffb3; color: #4b4b4b; font-size: 12px; line-height: 1;
+}
+.tooth-toggle:hover { background: white; color: #171717; }
+.tooth-toggle-icon { display: block; width: 9px; height: 10px; border-inline: 2px solid currentColor; }
+.tooth-toggle[aria-pressed="true"] .tooth-toggle-icon {
+  width: 0; height: 0; border: 5px solid transparent; border-right: 0; border-left: 8px solid currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tooth-scene.is-ready .tooth-float { animation: enamel-float 10s ease-in-out infinite; }
+  .tooth-scene.is-ready .tooth-shadow { animation: enamel-shadow 10s ease-in-out infinite; }
+  .tooth-scene[data-motion="paused"] .tooth-float,
+  .tooth-scene[data-motion="paused"] .tooth-shadow { animation-play-state: paused; }
+  @keyframes enamel-float {
+    0%,100% { transform: translateY(2px) rotate(-3deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+  }
+  @keyframes enamel-shadow {
+    0%,100% { transform: scaleX(1); opacity: .8; }
+    50% { transform: scaleX(.86); opacity: .55; }
+  }
+}
+@media (min-width: 561px) and (max-width: 1024px) {
+  .hero .tooth-scene {
+    position: relative; inset: auto; grid-area: 1/2; align-self: stretch;
+    width: 100%; height: 100%; min-height: 260px;
+  }
+  .tooth-float { height: 85%; }
+  .tooth-toggle { right: 0; bottom: 0; }
+  .tooth-shadow { bottom: 4%; }
+}
+@media (max-width: 560px) {
+  .hero .tooth-scene {
+    position: relative; inset: auto; width: 100%; height: clamp(190px,58vw,260px);
+    min-height: 0; margin: 0; order: 3;
+  }
+  .tooth-float { width: min(80%,260px); height: 86%; }
+  .tooth-toggle { right: 0; bottom: 3px; }
+  .tooth-toggle-text { display: none; }
+  .tooth-shadow { left: 34%; width: 32%; bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tooth-parallax { transform: none; transition: none; }
+  .tooth-float, .tooth-shadow { animation: none; }
+  .tooth-toggle { display: none; }
+}
