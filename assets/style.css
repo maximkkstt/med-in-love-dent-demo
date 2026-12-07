@@ -172,6 +172,7 @@
 }
 .folio-row span { font-size: clamp(21px,2vw,34px); line-height: 1.12; letter-spacing: -.048em; }
 .folio-row small { color: #595959; font-size: 13px; white-space: nowrap; }
+.folio-row.without-price { grid-template-columns: minmax(0,1fr) 15px; }
 .folio-row svg { width: 15px; height: 15px; }
 .folio-row::after {
   content: ''; position: absolute; inset: auto 0 -1px; height: 2px;
@@ -205,6 +206,8 @@
   }
   .folio-row span { grid-area: 1/2; align-self: end; font-size: clamp(18px,4.6vw,23px); }
   .folio-row small { grid-area: 2/2; align-self: start; font-size: 14px; }
+  .folio-row.without-price { grid-template-columns: 58px minmax(0,1fr) 18px; }
+  .folio-row.without-price span { grid-area: 1/2/3/3; align-self: center; }
   .folio-row svg { grid-area: 1/3/3/4; }
   .folio-row::after { content: none; }
   .folio-thumb {
