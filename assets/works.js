@@ -9,20 +9,37 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const wrap = n => ((n % cards.length) + cards.length) % cards.length;
 let pos = 0, target = 0, selected = 0, paused = reduced.matches, hover = false;
 let drag = null, moved = false, visible = false, raf = 0, previous = 0;
+// Stable positions keep each print on its own path for the entire circuit.
+const layout = [
+  [1,.015,-3,0],[.65,-.16,7,.04],[.84,.12,-6,-.08],[.56,-.09,4,-.18],
+  [.96,-.03,5,-.23],[.7,.15,-8,-.19],[.81,-.13,3,-.22],
+  [.59,.16,8,-.27],[1.02,-.01,-4,-.3],[.67,-.15,-8,-.24],
+  [.88,.1,5,-.22],[.62,-.13,-5,-.21],[.91,-.045,-7,-.12],[.71,.14,6,-.05]
+];
+const spacing=()=>Math.max(track.clientHeight*(track.clientWidth<640?.33:.315),track.clientWidth/11);
 function render(){
-  const step = track.clientHeight * .49;
-  const edge = track.clientWidth / 2 + step * .55;
+  const height=track.clientHeight, width=track.clientWidth;
+  const step = spacing();
+  const edge = width / 2 + step * .62;
   cards.forEach((card,i)=>{
     const d = wrap(i-pos+cards.length/2)-cards.length/2;
-    const x = d * step * (1 - .045 * Math.min(4,Math.abs(d)));
+    const [size,level,tilt,offset]=layout[i%layout.length];
+    const center=Math.exp(-d*d*1.65);
+    const compact=width<640;
+    const x = (d + offset*(1-center)*(compact?.28:1)) * step;
     const depth = Math.min(1,Math.abs(x)/edge);
     card.hidden = Math.abs(x)>edge;
     card.tabIndex = Math.abs(d)<.5 ? 0 : -1;
     if(card.hidden) return;
-    const y = Math.sin(d*2.25)*step*.105 + depth*step*.07;
-    card.style.zIndex = Math.round(100-10*Math.abs(d));
-    card.style.opacity = Math.min(1,(1-depth)*7);
-    card.style.transform = 'translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0) rotateY('+(-x/edge*38)+'deg) rotateZ('+Math.sin(d*1.6)*4+'deg) scale('+(1-depth*.21)+')';
+    const across=Math.exp(-Math.pow((x-height*.12)/(height*(compact?.39:.43)),4));
+    const y = height*((level*1.35-.08+.025*Math.sin(i*3.7+d*1.3))*(1-across)+across*(.235+level*.15));
+    const scale=(size*.81*(1-across)+across*(.52+.065*center))*(1-depth*.09);
+    card.style.zIndex = Math.round(100*scale);
+    card.style.opacity = Math.min(1,(1-depth)*9);
+    card.style.transform = 'translate(-50%,-50%) translate3d('+x+'px,'+y+'px,0)';
+    card.style.setProperty('--pose','rotateY('+(-x/edge*26)+'deg) rotateZ('+(tilt*(1-center*.8)+1.8*Math.sin(d+i))+'deg) scale('+scale+')');
+    const limit=Math.max(0,width/2-height*.257);
+    card.style.setProperty('--lift','translate('+ (Math.max(-limit,Math.min(limit,x))-x)+'px,'+(-y*.68)+'px) scale(1.13)');
   });
 }
 function start(){if(!raf && visible && !modal.open) raf=requestAnimationFrame(tick)}
@@ -66,7 +83,25 @@ function label(){
   motion.setAttribute('aria-label',paused?'Запустить карусель':'Приостановить карусель');
 }
 motion.onclick=()=>{paused=!paused;label();start()};
-track.onpointerenter=e=>{hover=e.pointerType==='mouse'};
+cards.forEach(card=>{
+  const paper=document.createElement('span');
+  paper.append(card.querySelector('img'));
+  card.append(paper);
+  let timer;
+  card.onpointerenter=e=>{
+    if(e.pointerType!=='mouse'||drag)return;
+    hover=true;target=pos;
+    clearTimeout(timer);
+    card.classList.remove('returning');
+    card.classList.add('raised');
+  };
+  card.onpointerleave=()=>{
+    if(!card.classList.contains('raised'))return;
+    card.classList.replace('raised','returning');
+    timer=setTimeout(()=>card.classList.remove('returning'),380);
+    hover=false;start();
+  };
+});
 track.onfocusout=()=>start();
 for(const area of [track,frame]){
   area.onpointerdown=e=>{drag={x:e.clientX,base:pos};moved=false};
@@ -74,7 +109,7 @@ for(const area of [track,frame]){
     if(!drag) return;
     const dx=e.clientX-drag.x;
     if(Math.abs(dx)>9){moved=true;area.setPointerCapture(e.pointerId)}
-    if(moved && area===track){target=pos=drag.base-dx/(track.clientHeight*.44);render()}
+    if(moved && area===track){target=pos=drag.base-dx/spacing();render()}
   };
   function release(e){
     if(!drag)return;
