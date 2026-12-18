@@ -54,7 +54,13 @@ function tick(now){
   render();
   if(auto || Math.abs(target-pos)>.001) start();
 }
+function loadGallery(){
+  if(track.classList.contains('ready')) return;
+  track.classList.add('ready');
+  for(const img of track.querySelectorAll('img[data-src]')) img.src=img.dataset.src;
+}
 function show(index){
+  loadGallery();
   selected=wrap(index);
   const img=cards[selected].querySelector('img').cloneNode();
   img.loading='eager';
@@ -130,5 +136,11 @@ for(const area of [track,frame]){
 gallery.hidden=false;
 label();
 new ResizeObserver(render).observe(track);
+// Prepare the photos shortly before the gallery scrolls into view.
+new IntersectionObserver(([entry], observer)=>{
+  if(!entry.isIntersecting) return;
+  loadGallery();
+  observer.disconnect();
+},{rootMargin:'350px 0px'}).observe(track);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;start()}).observe(track);
 })();

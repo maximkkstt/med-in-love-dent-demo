@@ -5,7 +5,7 @@
 .works a{font-size:14px;text-decoration:underline;text-underline-offset:5px;padding:12px 0}
 .works-head a{justify-self:end}
 .works-track{height:clamp(480px,46vw,710px);position:relative;touch-action:pan-y;perspective:1400px;user-select:none;margin:28px auto 16px;max-width:2380px}
-.works-track::before{content:"";position:absolute;inset:0;background:url(works-portrait.png) 45% top / auto 90% no-repeat;mask-image:linear-gradient(#000 54%,transparent 90%);pointer-events:none}
+.works-track.ready::before{content:"";position:absolute;inset:0;background:url(works-portrait.webp) 45% top / auto 90% no-repeat;mask-image:linear-gradient(#000 54%,transparent 90%);pointer-events:none}
 .work-card{position:absolute;left:50%;top:50%;padding:0;border:0;width:auto;height:76%;aspect-ratio:9/16;background:transparent;pointer-events:none;will-change:transform}
 .work-card span{display:block;width:100%;height:100%;pointer-events:auto;cursor:zoom-in;overflow:hidden;border-radius:16px;background:white;box-shadow:0 14px 34px #0002,0 2px 6px #0001;transform:perspective(1100px) var(--pose)}
 .work-card.raised,.work-card:focus-visible{z-index:200!important;opacity:1!important}
@@ -34,7 +34,7 @@ html:has(.works-view[open]){overflow:hidden}
  .works-head h2{grid-row:2;grid-column:1/-1;text-align:center}
  .works-head a,.works-head span{font-size:13px}
  .works-track{height:clamp(470px,135vw,590px)}
- .works-track::before{background-position:65% top;background-size:auto 73%;mask-image:linear-gradient(#000 40%,transparent 73%)}
+ .works-track.ready::before{background-position:65% top;background-size:auto 73%;mask-image:linear-gradient(#000 40%,transparent 73%)}
  .works-view .works-nav{gap:10px}
 }
 @media(prefers-reduced-motion:no-preference){.work-frame img{animation:work-open .32s ease-out}@keyframes work-open{from{opacity:.3;transform:scale(.91)}}}
