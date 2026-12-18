@@ -251,6 +251,16 @@ for (const form of document.querySelectorAll('#booking-form, #footer-booking')) 
   const phone = form.querySelector('input[type="tel"]');
   const date = form.querySelector('input[type="date"]');
   const service = form.querySelector('select');
+  if (form.id === 'footer-booking') {
+    const syncDate = () => date.classList.toggle('has-selection', Boolean(date.value));
+    date.addEventListener('input', syncDate);
+    date.addEventListener('change', syncDate);
+    service.addEventListener('change', () => service.classList.add('has-selection'));
+    window.addEventListener('pageshow', () => {
+      syncDate();
+      if (service.selectedIndex > 0) service.classList.add('has-selection');
+    });
+  }
   const submit = form.querySelector('[type="submit"]');
   const label = submit.innerHTML;
   date.min = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Minsk'}).format(new Date());

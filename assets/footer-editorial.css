@@ -39,7 +39,10 @@
 .footer-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 32px; }
 .footer-fields label { display: grid; gap: 5px; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.35; min-width: 0; }
 .footer-fields input, .footer-fields select { color-scheme: dark; display: block; width: 100%; min-width: 0; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid #777; border-radius: 0; background: #101010; color: #fff; font: 400 16px/1.4 Arial,sans-serif; }
-.footer-fields input::placeholder { color: #aaa; }
+.footer-fields input::placeholder,
+.footer-fields select:not(.has-selection),
+.footer-fields input[type="date"]:not(.has-selection) { color: #aaa; opacity: 1; }
+.footer-fields select option { color: #fff; background: #101010; }
 .footer-demo-note { color: #bcbcbc; font-size: 12px; line-height: 1.4; margin: 16px 0 18px; max-width: 48ch; }
 .footer-form-wrap .button { background: #fff; color: #101010; border: 0; min-height: 48px; padding-inline: 30px; }
 .footer-form-wrap .button:hover { background: #e8e8e8; }
