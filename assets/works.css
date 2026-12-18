@@ -1,7 +1,8 @@
 .works{overflow:hidden;padding:clamp(42px,5vw,84px) 0;background:linear-gradient(#fff,#eee 25%,#bdbdbd 60%,#eee 84%,#fff)}
 .works-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .works-head span{font-size:14px;font-weight:600;font-style:italic}
-.works-head h2{font-size:clamp(46px,5vw,78px);line-height:1;letter-spacing:-.06em}
+.works-head h2 em{display:block}
+.works-head h2{text-align:center;font-size:clamp(32px,min(11vw, max(46px,5vw)),78px);line-height:1;letter-spacing:-.06em}
 .works a{font-size:14px;text-decoration:underline;text-underline-offset:5px;padding:12px 0}
 .works-head a{justify-self:end}
 .works-track{height:clamp(480px,46vw,710px);position:relative;touch-action:pan-y;perspective:1400px;user-select:none;margin:28px auto 16px;max-width:2380px}
