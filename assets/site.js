@@ -284,29 +284,24 @@ for (const form of document.querySelectorAll('#booking-form, #footer-booking')) 
 const expertSection = document.querySelector('.team-editorial');
 if (expertSection) {
   const portraits = [...expertSection.querySelectorAll('[data-expert]')];
-  const profiles = [...expertSection.querySelectorAll('[data-expert-profile]')];
   const controls = expertSection.querySelector('.expert-controls');
   const rail = expertSection.querySelector('.expert-portraits');
   const mobile = matchMedia('(max-width: 760px)');
-  let selected = mobile.matches ? 0 : 1;
+  let selected = 0;
   function selectExpert(index, scroll = false) {
     selected = (index + portraits.length) % portraits.length;
-    portraits.forEach((portrait, i) => portrait.setAttribute('aria-pressed', String(i === selected)));
-    profiles.forEach((profile, i) => { profile.hidden = i !== selected; });
     expertSection.querySelector('.expert-status').textContent = `${String(selected + 1).padStart(2, '0')} / ${String(portraits.length).padStart(2, '0')}`;
     if (scroll && mobile.matches) {
       const left = portraits[selected].getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
       rail.scrollTo({left, behavior: 'instant'});
     }
   }
-  portraits.forEach((portrait, index) => {
-    portrait.setAttribute('role', 'button');
-    portrait.addEventListener('click', event => { event.preventDefault(); selectExpert(index, true); });
-    portrait.addEventListener('keydown', event => {
-      if (event.key === ' ') { event.preventDefault(); selectExpert(index, true); }
-    });
-  });
-  controls.hidden = false;
+  function updateControls() {
+    controls.hidden = !mobile.matches;
+    if (mobile.matches) selectExpert(selected, true);
+  }
+  mobile.addEventListener('change', updateControls);
+  updateControls();
   controls.querySelectorAll('button').forEach(button => button.addEventListener('click', () => selectExpert(selected + Number(button.dataset.expertStep), true)));
   let swipeTimer;
   rail.addEventListener('scroll', () => {
@@ -318,5 +313,4 @@ if (expertSection) {
       selectExpert(nearest);
     }, 140);
   }, {passive: true});
-  selectExpert(selected);
 }
