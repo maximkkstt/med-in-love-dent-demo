@@ -1,0 +1,29 @@
+.works{overflow:hidden;padding:clamp(42px,5vw,84px) 0;background:linear-gradient(#fff,#eee 40%,#e4e4e4 67%,#fff)}
+.works-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.works-head span{font-size:14px;font-weight:600;font-style:italic}
+.works-head h2{font-size:clamp(46px,5vw,78px);line-height:1;letter-spacing:-.06em}
+.works a{font-size:14px;text-decoration:underline;text-underline-offset:5px;padding:12px 0}
+.works-head a{justify-self:end}
+.works-track{height:clamp(380px,40vw,620px);position:relative;touch-action:pan-y;perspective:1400px;user-select:none}
+.work-card{position:absolute;left:50%;top:50%;padding:0;border:0;width:auto;height:78%;aspect-ratio:9/16;overflow:hidden;border-radius:16px;background:white;box-shadow:0 12px 32px #0002;cursor:zoom-in;will-change:transform}
+.work-card img,.work-frame img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.works-nav{display:flex;gap:12px;justify-content:center;align-items:center}
+.works-nav button,.works-view .dismiss{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #ccc;color:#161616;cursor:pointer;font:22px Arial}
+.works-nav .motion{font-size:17px;background:#151515;color:white;border:0}
+.works-view{position:fixed;inset:0;margin:auto;border:0;padding:0;background:transparent;width:100%;max-width:none;height:100dvh;max-height:100%;color:white}
+.works-view[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding: max(14px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom))}
+.works-view::backdrop{background:#101010ed}
+.works-view .dismiss{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;z-index:2}
+.work-frame{min-height:0;touch-action:pan-y;display:grid;place-items:center;grid-template-rows:minmax(0,1fr)}
+.work-frame img{width:auto;max-width:100%;border-radius:14px}
+.works-view output{font:14px Arial}
+.works-view a{color:#fff}
+html:has(.works-view[open]){overflow:hidden}
+@media(max-width:760px){
+ .works-head{grid-template-columns:1fr auto;gap:12px}
+ .works-head h2{grid-row:2;grid-column:1/-1;text-align:center}
+ .works-head a,.works-head span{font-size:13px}
+ .works-track{height:clamp(360px,120vw,540px)}
+ .works-view .works-nav{gap:10px}
+}
+@media(prefers-reduced-motion:no-preference){.work-frame img{animation:work-open .32s ease-out}@keyframes work-open{from{opacity:.3;transform:scale(.91)}}}
