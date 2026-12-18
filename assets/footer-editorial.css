@@ -37,7 +37,7 @@
 .footer-invitation-copy p { margin-top: 18px; color: #ccc; font-size: 14px; line-height: 1.5; max-width: 39ch; }
 .footer-form-wrap { grid-column: 1; grid-row: 1; min-width: 0; }
 .footer-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 32px; }
-.footer-fields label { display: grid; gap: 3px; color: #bcbcbc; font-size: 14px; min-width: 0; }
+.footer-fields label { display: grid; gap: 5px; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.35; min-width: 0; }
 .footer-fields input, .footer-fields select { color-scheme: dark; display: block; width: 100%; min-width: 0; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid #777; border-radius: 0; background: #101010; color: #fff; font: 400 16px/1.4 Arial,sans-serif; }
 .footer-fields input::placeholder { color: #aaa; }
 .footer-demo-note { color: #bcbcbc; font-size: 12px; line-height: 1.4; margin: 16px 0 18px; max-width: 48ch; }
