@@ -5,7 +5,7 @@
   min-height: clamp(570px,45vw,690px); background: none; border-radius: 0;
 }
 .hero-editorial::before {
-  content: ""; position: absolute; z-index: -2; inset: 0 0 23%;
+  content: ""; position: absolute; z-index: -2; inset: 0;
   border-radius: 16px 16px 0 0; background: #f3f3f3; pointer-events: none;
 }
 .hero-editorial::after {
