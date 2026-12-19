@@ -36,8 +36,21 @@
   color:#fff;background:#151515;border-radius:50%;
 }
 .v7 .journey .button:focus-visible{outline:2px solid white;outline-offset:4px}
+.v7 .journey .button,.v7 .journey .button svg{transition:none}
+.v7 .journey .button:is(:active,:focus-visible){
+  background:#141414;color:white;box-shadow:inset 0 0 0 2px white;
+}
+.v7 .journey .button:is(:active,:focus-visible) svg{background:white;color:#141414}
+@media (hover:hover){
+  .v7 .journey .button:hover{
+    background:#141414;color:white;box-shadow:inset 0 0 0 2px white,0 8px 22px #0003;
+  }
+  .v7 .journey .button:hover svg{background:white;color:#141414}
+}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .v7 .journey .button svg{transition:transform .32s ease}
+  .v7 .journey .button,.v7 .journey .button svg{
+    transition:background-color .18s,color .18s,box-shadow .18s,transform .28s ease;
+  }
   .v7 .journey .button:hover svg{transform:rotate(45deg)}
 }
 @media(max-width:980px){
