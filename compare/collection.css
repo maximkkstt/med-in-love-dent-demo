@@ -1,0 +1,82 @@
+.directions{margin-block:clamp(44px,6vw,96px);scroll-margin-top:76px}
+.directions h2{font-size:clamp(36px,5.5vw,85px);letter-spacing:-.065em;line-height:1}
+.col-title,.col-title a,.arc-side a{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.col-title{margin-bottom:32px}
+.col-title a{min-height:44px;font-weight:600}
+.col-title a:hover{text-decoration:underline}
+.collection a{position:relative;letter-spacing:-.04em;line-height:1.09}
+.collection small{font:italic 16px Georgia;letter-spacing:0}
+.col-11{background:radial-gradient(ellipse at 50% 60%,#e0e4e8,#f4f5f6 60%,#fafafa);padding:clamp(24px,4vw,64px) 3%;border-radius:32px}
+.col-11 h2{text-align:center}
+.col-11 .collection{display:grid;grid-template-columns:30% 36% 30%;gap:2%;align-items:center;margin-top:24px}
+.crystal{width:100%;height:auto;filter:drop-shadow(0 23px 16px #33425226)}
+.arc-side a{min-height:clamp(65px,6vw,92px);font-size:clamp(19px,1.75vw,28px);border-bottom:1px solid #0003}
+.arc-side a span{flex:1}
+.arc-side small{color:#666;margin-right:6px}
+.arc-side:last-child a:last-child{font-weight:600}
+.arc-side a:hover{border-color:black}
+.col-12 .collection{display:flex;gap:6px;height:clamp(420px,37vw,550px)}
+.col-12 a,.col-13 a{isolation:isolate}
+.col-12 .collection a,.col-13 .collection a{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;border-radius:14px;padding:22px;overflow:hidden}
+.col-12 .collection a{background:#161616;color:white;flex:1 1 0;padding:20px 0;align-items:center}
+.collection a img,.collection a:has(img):after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.collection a:has(img):after{content:'';background:linear-gradient(#1116,transparent 20%,#101010ba 65%,#111 100%);z-index:-1}
+.col-12 .collection span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(18px,1.55vw,24px);white-space:nowrap;text-shadow:0 1px 6px black}
+.col-12 .collection svg{position:absolute;top:50px}
+.col-12 .collection a:is(:hover,:focus-visible){flex:4;align-items:flex-start;padding-inline:20px}
+.col-12 .collection a:is(:hover,:focus-visible) span{writing-mode:horizontal-tb;transform:none;white-space:normal;font-size:clamp(20px,2vw,32px)}
+.col-12 .collection a:is(:hover,:focus-visible) svg{top:20px;right:18px}
+.col-13 .collection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.col-13 .collection a{background:#f1f2f3;min-height:clamp(145px,11vw,182px);font-size:clamp(20px,1.8vw,28px);gap:25px}
+.col-13 .collection a:first-child{grid-area:1/1/3/3;color:white;background:#181818;font-weight:600;font-size:clamp(36px,3.8vw,60px);border-radius:28px 4px}
+.col-13 .collection img{object-position:center 33%}
+.col-13 .collection svg{position:absolute;right:20px;top:20px}
+.col-13 .collection a:first-child svg{width:46px;height:46px;background:white;color:#111;border-radius:50%;padding:11px}
+.col-13 .collection a:not(:first-child):is(:hover,:focus-visible){background:#1b1b1b;color:white}
+@media(prefers-reduced-motion:no-preference){
+.collection a,.collection svg,.collection img{transition:transform .45s,flex .5s cubic-bezier(.22,.7,.3,1),background-color .25s,color .25s}
+.collection a:hover svg{transform:rotate(45deg)}
+.col-11:has(.arc-side:first-child a:hover) .crystal{transform:rotate(-6deg)}
+.col-11:has(.arc-side:last-child a:hover) .crystal{transform:rotate(6deg)}
+.col-13 a:hover img{transform:scale(1.06)}
+}
+@media(max-width:1100px){
+.col-13 .collection a{padding:14px;font-size:18px}
+.arc-side small{display:none}
+}
+@media(max-width:900px){
+.col-13 .collection{grid-template-columns:repeat(2,minmax(0,1fr))}
+.col-13 .collection a:first-child{grid-area:1/1/2/3;min-height:240px}
+.col-12 .collection{height:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.col-12 .collection a,.col-12 .collection a:is(:hover,:focus-visible){padding:14px;min-height:170px;align-items:start}
+.col-12 .collection a span,.col-12 .collection a:is(:hover,:focus-visible) span{writing-mode:horizontal-tb;transform:none;white-space:normal;font-size:19px}
+.col-12 .collection a svg,.col-12 .collection a:is(:hover,:focus-visible) svg{top:14px;right:12px}
+}
+@media(max-width:760px){
+.col-title{flex-wrap:wrap;margin-bottom:16px}
+.directions h2{font-size:8.3vw}
+.col-title a{font-size:14px}
+.col-11{padding:22px 16px;border-radius:20px}
+.col-11 .collection{display:flex;flex-direction:column;margin-top:0}
+.arc-side{width:100%}
+.arc-side a{min-height:46px;font-size:17px}
+.crystal{order:-1;width:42%;height:auto;max-width:170px}
+.col-13 .collection{gap:7px}
+.col-13 .collection a{min-height:120px;font-size:clamp(16px,3.7vw,20px);padding:12px}
+.col-13 .collection a:first-child{min-height:190px;font-size:9vw}
+.col-13 .collection a:nth-child(2),.col-13 .collection a:last-child{grid-column:1/-1;min-height:92px}
+.col-13 .collection svg{right:12px;top:12px}
+}
+@media(max-width:680px){
+.col-12 .collection{grid-template-columns:1fr}
+.col-12 .collection a,.col-12 .collection a:is(:hover,:focus-visible){min-height:68px;padding:12px 38px 12px 70px;justify-content:center;border-radius:10px}
+.col-12 .collection a img{width:66px}
+.col-12 .collection a:after{background:linear-gradient(90deg,transparent 20px,#161616 66px)}
+.col-12 .collection a small{display:none}
+.col-12 .collection a svg,.col-12 .collection a:is(:hover,:focus-visible) svg{top:calc(50% - 10px)}
+.col-12 .collection a span,.col-12 .collection a:is(:hover,:focus-visible) span{font-size:17px}
+}
+@media(max-width:370px){.col-13 .collection a{padding:10px;font-size:15px}}
+@media(min-width:901px) and (max-width:1150px){.col-12 .collection a:is(:hover,:focus-visible) span{font-size:20px}}
+
+@media(min-width:901px){.col-12 .collection a:is(:hover,:focus-visible) span{overflow-wrap:anywhere;max-width:100%}}
