@@ -114,3 +114,4 @@
 @media(max-width:760px){.visit-preview .cover h2{font-size:9vw}.visit-preview .cover img{object-position:50% 38%}}
 .v3 .guide p{max-width:75ch;text-wrap:balance}
 @media(max-width:380px){.choices{gap:0}.choices a{width:36px}.choices:before{margin:0 6px;font-size:13px}}
+@media(max-width:480px){.choices:before{display:none}.choices a{width:clamp(34px,11vw,40px)}}
