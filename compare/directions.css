@@ -1,0 +1,58 @@
+.directions{margin-block:clamp(46px,6vw,100px);scroll-margin-top:72px}
+.directions h2{font-size:clamp(40px,5.7vw,86px);letter-spacing:-.065em;line-height:.96}
+.dir-all{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:16px}
+.dir-all:hover{text-decoration:underline;text-underline-offset:5px}
+.dir-1{display:grid;grid-template-columns:45% 1fr;gap:7%;align-items:center}
+.dir-art{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 26%,#fff,#eee 58%,#dadddf 100%)}
+.dir-art:before,.dir-art:after{content:'';position:absolute;inset:7%;border:1px solid white;border-radius:50%}
+.dir-art:after{inset:16%}
+.dir-art img{width:95%;height:auto;z-index:1;filter:drop-shadow(0 22px 18px #15182026)}
+.dir-list h2{margin-bottom:36px}
+.dir-list details{border-top:1px solid #ccc}
+.dir-list details:last-of-type{border-bottom:1px solid #ccc}
+.dir-list summary{list-style:none;display:flex;align-items:center;cursor:pointer;font-size:clamp(23px,2.45vw,38px);letter-spacing:-.05em;padding:18px 0;line-height:1.1}
+.dir-list summary::-webkit-details-marker{display:none}
+.dir-list summary small{width:12%;font:italic 17px Georgia;color:#666;letter-spacing:0}
+.dir-list summary:after{content:'+';margin-left:auto;font:26px Arial}
+.dir-list details[open] summary:after{content:'−'}
+.dir-list details div{margin:0 0 15px 12%}
+.dir-list details a{display:flex;align-items:center;justify-content:space-between;min-height:44px;color:#444;font-size:clamp(16px,1.3vw,21px);letter-spacing:-.025em}
+.dir-list details a:hover{color:black;text-decoration:underline;text-underline-offset:5px}
+.dir-list .dir-all{margin-top:18px}
+.dir-2 header,.dir-controls{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.dir-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:36px 0 22px}
+.dir-track::-webkit-scrollbar{display:none}
+.dir-track a{flex:0 0 calc((100% - 32px)/3);position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;scroll-snap-align:start;background:#121212;border-radius:24px;padding:clamp(20px,2vw,32px);color:white;aspect-ratio:4/5;min-height:376px}
+.dir-track a:focus-visible{outline:3px solid white;outline-offset:-6px}
+.dir-track img,.dir-track a:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.dir-track a:before{content:'';z-index:-1;background:linear-gradient(#0004,transparent 30%,#10101022 46%,#101010ec 81%,#101010)}
+.dir-track .num{font:italic 22px Georgia}
+.dir-track svg{position:absolute;right:20px;top:20px;border:1px solid #fff8;padding:10px;border-radius:50%;width:44px;height:44px}
+.dir-track h3{font-size:clamp(28px,2.55vw,40px);letter-spacing:-.05em;line-height:1.04;text-wrap:balance;overflow-wrap:anywhere}
+.dir-track p{font-size:15px;line-height:1.35;color:#ddd;margin-top:12px;max-width:33ch;min-height:2.7em}
+.dir-controls[hidden]{display:none}
+.dir-controls button{border:1px solid #ccc;border-radius:50%;width:48px;height:48px;background:white;font:24px Arial}
+.dir-controls button:disabled{opacity:.35;cursor:default}
+.dir-controls button:enabled:hover,.dir-track a:hover svg{background:#111;color:white}
+.dir-line{height:2px;background:#ddd;flex:1}
+.dir-line:before{content:'';display:block;width:var(--size);height:100%;background:#111;transform:translateX(var(--pos))}
+@media(prefers-reduced-motion:no-preference){
+.dir-track img{transition:transform .7s ease}
+.dir-track a:hover img{transform:scale(1.055)}
+.dir-track svg,.dir-controls button{transition:background .25s,color .25s}
+}
+@media(max-width:1050px){.dir-track a{flex-basis:calc(50% - 8px)}}
+@media(max-width:760px){
+.dir-1{display:block;position:relative}
+.dir-art{position:absolute;width:32%;right:0;top:0;pointer-events:none}
+.dir-list h2{font-size:9.6vw;min-height:29vw;margin-bottom:18px;padding-top:3vw}
+.dir-list summary{font-size:clamp(20px,5vw,27px)}
+.dir-list summary small{font-size:14px}
+.dir-list details a{font-size:16px}
+.dir-2 header{flex-wrap:wrap;gap:8px}
+.dir-2 h2{font-size:9.2vw}
+.dir-track{margin:10px 0 14px;gap:10px}
+.dir-track a{flex-basis:88%;max-width:380px;min-height:360px;padding:16px}
+.dir-track h3{font-size:clamp(22px,6vw,28px)}
+.dir-track p{font-size:14px}
+}
