@@ -387,3 +387,11 @@
 }
 
 .booking-trap{display:none!important}.booking-consent{display:flex;align-items:flex-start;gap:10px;margin:18px 0;font-size:12px;line-height:1.5;cursor:pointer}.booking-consent input{flex:0 0 18px;width:18px;height:18px;margin:2px 0;accent-color:#555}.booking-consent a{text-decoration:underline;text-underline-offset:3px}.end-editorial .booking-consent{color:#bcbcbc}.button:disabled{opacity:.65;cursor:wait}
+
+@media (min-width:761px) {
+  .team-grid:has(> :nth-child(4)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:1100px) {
+  .team-grid:has(> :nth-child(4)) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .team-grid:has(> :nth-child(4)) .team-caption h3 { font-size:clamp(20px,1.75vw,29px); }
+}
