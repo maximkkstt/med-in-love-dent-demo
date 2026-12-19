@@ -1,0 +1,64 @@
+.visit-preview .journey{gap:32px 6%}
+.hello,.info,.pick-title{min-width:0}
+.hello>p,.pick-title p{font-size:clamp(16px,1.25vw,19px);line-height:1.45;color:#505050;margin-top:20px;max-width:42ch}
+.faces{display:flex;margin:0 0 26px 10px}
+.faces img{width:clamp(48px,5vw,74px);height:auto;margin-left:-10px;border-radius:50%;border:3px solid white}
+.hello h2{font-size:clamp(52px,6.3vw,96px)}
+.visit-preview .hello h2 em{display:block}
+.visit-preview .hello h2 em:before{content:none}
+.hello details,.info details{max-width:460px}
+.reply{position:relative;background:#f2f3f4;border-radius:32px 32px 4px 32px;padding:clamp(24px,3vw,50px);margin-bottom:30px}
+.reply:after{content:'';position:absolute;bottom:-18px;right:0;border:12px solid transparent;border-right-color:#f2f3f4;border-top-color:#f2f3f4}
+.reply h3{font-size:clamp(32px,3vw,50px);margin-bottom:20px}
+.reply .footer-fields{grid-template-columns:100%;gap:0}
+.reply .footer-fields label{display:flex;align-items:center;gap:12px;border-bottom:1px solid #cdced1;font-size:clamp(16px,1.4vw,21px);font-weight:400;letter-spacing:-.03em;white-space:nowrap;padding:9px 0}
+.reply .footer-fields :is(input,select){flex:1;min-width:0;border:none;text-align:right;text-align-last:right;font-size:clamp(16px,1.32vw,20px);letter-spacing:-.025em;font-weight:500;text-overflow:ellipsis}
+.reply .footer-fields select{padding-right:2px}
+.v4 .journey .button{grid-column:2;justify-self:end;width:90%;justify-content:space-between;border-radius:32px 32px 4px 32px}
+.v5 .journey{grid-template-columns:1fr 1.45fr;gap:32px 5%}
+.pick-title{grid-column:1/-1;grid-row:1;padding-right:130px}
+.pick-title p{max-width:60ch;margin-top:12px}
+.arrows{display:flex;gap:10px;grid-area:1/2;justify-self:end;align-self:end}
+.arrows button{width:48px;height:48px;border:1px solid #ccc;background:white;border-radius:50%;font-size:23px}
+.arrows button:disabled{opacity:.35;cursor:default}
+.arrows button:enabled:hover{background:#111;color:white}
+.treatments{grid-column:1/-1;display:grid;grid-auto-flow:column;gap:14px;grid-auto-columns:calc((100% - 56px)/5);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:4px}
+.treatments button{position:relative;overflow:hidden;scroll-snap-align:start;scroll-margin:4px;border:0;background:#181818;border-radius:16px;padding:0;aspect-ratio:1.15;color:white;text-align:left;isolation:isolate}
+.treatments button:focus-visible{outline:3px solid #6088ac;outline-offset:-4px}
+.treatments img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.treatments button:before{position:absolute;content:'';inset:0;background:linear-gradient(transparent 45%,#000c);z-index:-1}
+.treatments button:after{content:'';position:absolute;right:12px;top:12px;border:1px solid #fff9;background:#0003;border-radius:50%;width:25px;height:25px;text-align:center;line-height:25px}
+.treatments button[aria-pressed=true]:after{content:'✓';color:#111;background:#fff}
+.treatments button[aria-pressed=true]{outline:2px solid #111;outline-offset:2px}
+.treatments span{position:absolute;bottom:14px;left:7%;font-size:clamp(16px,1.4vw,22px);font-weight:600;line-height:1.1;letter-spacing:-.04em}
+.info .fees{margin:0 0 20px}
+.v5 .journey .button{width:100%;justify-content:space-between;background:white;color:#141414;border-radius:4px 24px}
+.v5 .journey .button:hover{background:#f1f1f1}
+.v5 .footer-fields select{color:#141414}
+@media(prefers-reduced-motion:no-preference){
+ .treatments{scroll-behavior:smooth}
+ .treatments img{transition:transform .55s ease}
+ .treatments button:hover img{transform:scale(1.06)}
+}
+@media(max-width:1100px){
+ .treatments{grid-auto-columns:calc((100% - 28px)/3)}
+ .reply .footer-fields label{display:grid;grid-template-columns:100%;gap:0;color:#555;font-size:15px;padding:5px 0}
+ .reply .footer-fields :is(input,select){text-align:left;text-align-last:left;padding:4px 0;min-height:38px}
+}
+@media(max-width:760px){
+ .visit-preview .journey{grid-template-columns:100%;gap:24px}
+ .v4 .journey .button,.v5 .journey .button{grid-column:1;width:100%}
+ .faces{margin-bottom:12px}
+ .hello h2{font-size:min(14vw,66px)}
+ .hello>p{margin-top:12px}
+ .reply{padding:22px;border-radius:24px 24px 3px 24px}
+ .reply h3{margin-bottom:12px}
+ .v5 .journey .arrows{display:none}
+ .v5 .pick-title{padding:0}
+ .pick-title h2{font-size:min(11vw,60px)}
+ .treatments{gap:10px;grid-auto-columns:42%;margin-inline:-4px}
+ .treatments button{aspect-ratio:.81}
+ .treatments span{max-width:86%}
+ .info .fees{margin-bottom:12px}
+}
+@media(min-width:761px){.v5 .journey .button{grid-column:2;width:100%}}

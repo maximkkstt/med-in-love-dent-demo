@@ -113,3 +113,4 @@
 @media(min-width:761px){.cover img{width:74%;margin-left:26%;object-position:center 31%}.cover:after{background:linear-gradient(90deg,#121212 0%,#191919 26%,#13131399 45%,transparent 70%)}}
 @media(max-width:760px){.visit-preview .cover h2{font-size:9vw}.visit-preview .cover img{object-position:50% 38%}}
 .v3 .guide p{max-width:75ch;text-wrap:balance}
+@media(max-width:380px){.choices{gap:0}.choices a{width:36px}.choices:before{margin:0 6px;font-size:13px}}
