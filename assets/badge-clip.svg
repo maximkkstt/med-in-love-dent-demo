@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 192">
+ <defs>
+  <linearGradient id="metal">
+   <stop stop-color="#646466"/><stop offset=".08" stop-color="#f5f5f5"/><stop offset=".21" stop-color="#a8a8aa"/><stop offset=".42" stop-color="#fdfcf9"/><stop offset=".64" stop-color="#b6b6b7"/><stop offset=".84" stop-color="#fafafa"/><stop offset="1" stop-color="#77777a"/>
+  </linearGradient>
+  <linearGradient id="rim" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".23" stop-color="#c1c1c1"/><stop offset=".55" stop-color="#fafafa"/><stop offset=".92" stop-color="#989898"/><stop offset="1" stop-color="#444"/>
+  </linearGradient>
+  <path id="loop" d="M34 10H21Q3 10 11 28L28 54Q34 62 46 62H74Q86 62 92 54L109 28Q117 10 99 10H86"/>
+  <path id="hook" d="M61 84C65 107 84 145 83 160C82 179 66 187 54 182Q47 181 45 179"/>
+ </defs>
+ <g fill="none" stroke-linecap="round">
+  <use href="#loop" stroke="#555" stroke-width="12"/>
+  <use href="#loop" stroke="url(#metal)" stroke-width="10"/>
+  <use href="#loop" stroke="white" stroke-opacity=".68" stroke-width="2" transform="translate(-1 -3)"/>
+  <path d="M60 49V77" stroke="url(#rim)" stroke-width="18"/>
+  <path d="M41 141L57 85M69 109H86" stroke="url(#metal)" stroke-width="11"/>
+  <path d="M38 141L54 85" stroke="#eee" stroke-width="2"/>
+  <use href="#hook" stroke="#444" stroke-width="14"/>
+  <use href="#hook" stroke="url(#metal)" stroke-width="12"/>
+  <use href="#hook" stroke="#fff" stroke-opacity=".8" stroke-width="2" transform="translate(2 -3)"/>
+ </g>
+ <g fill="url(#metal)" stroke="#777" stroke-width=".7">
+  <rect x="50" y="44" width="20" height="17" rx="6"/>
+  <rect x="44" y="56" width="32" height="17" rx="4"/>
+  <rect x="40" y="65" width="40" height="8" rx="4" fill="url(#rim)"/>
+  <rect x="47" y="73" width="26" height="17" rx="3"/>
+  <rect x="44" y="79" width="32" height="8" rx="4" fill="url(#rim)"/>
+ </g>
+</svg>
