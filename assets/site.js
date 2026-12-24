@@ -283,34 +283,55 @@ for (const form of document.querySelectorAll('#booking-form, #footer-booking')) 
 
 const expertSection = document.querySelector('.team-editorial');
 if (expertSection) {
-  const portraits = [...expertSection.querySelectorAll('[data-expert]')];
-  const controls = expertSection.querySelector('.expert-controls');
   const rail = expertSection.querySelector('.expert-portraits');
+  const portraits = [...rail.querySelectorAll('[data-expert]')];
+  const controls = expertSection.querySelector('.expert-controls');
+  const status = controls.querySelector('.expert-status');
+  const [prev, next] = controls.querySelectorAll('button');
   const mobile = matchMedia('(max-width: 760px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const slider = document.createElement('input');
+  slider.type = 'range';
+  slider.className = 'expert-slider';
+  slider.setAttribute('aria-label', 'Прокрутка списка врачей');
+  slider.min = 0;
+  controls.insertBefore(slider, status);
   let selected = 0;
-  function selectExpert(index, scroll = false) {
-    selected = (index + portraits.length) % portraits.length;
-    expertSection.querySelector('.expert-status').textContent = `${String(selected + 1).padStart(2, '0')} / ${String(portraits.length).padStart(2, '0')}`;
-    if (scroll && mobile.matches) {
-      const left = portraits[selected].getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
-      rail.scrollTo({left, behavior: 'instant'});
-    }
+  let last = 0;
+  function update(index) {
+    selected = Math.max(0, Math.min(index, last));
+    slider.value = selected;
+    slider.setAttribute('aria-valuetext', 'Врачи ' + (selected + 1) + '–' + (selected + portraits.length - last) + ' из ' + portraits.length);
+    prev.disabled = !mobile.matches && selected === 0;
+    next.disabled = !mobile.matches && selected === last;
+    status.textContent = String(selected + 1).padStart(2, '0') + ' / ' + String(portraits.length).padStart(2, '0');
   }
-  function updateControls() {
-    controls.hidden = !mobile.matches;
-    if (mobile.matches) selectExpert(selected, true);
+  function move(index, animate = true) {
+    if (mobile.matches) index = (index + portraits.length) % portraits.length;
+    update(index);
+    rail.scrollTo({
+      left: last ? selected * (rail.scrollWidth - rail.clientWidth) / last : 0,
+      behavior: animate && !reduced.matches && !mobile.matches ? 'smooth' : 'instant'
+    });
   }
-  mobile.addEventListener('change', updateControls);
-  updateControls();
-  controls.querySelectorAll('button').forEach(button => button.addEventListener('click', () => selectExpert(selected + Number(button.dataset.expertStep), true)));
-  let swipeTimer;
+  function layout() {
+    last = Math.max(0, portraits.length - (mobile.matches ? 1 : 4));
+    controls.hidden = !last;
+    slider.max = last;
+    slider.style.setProperty('--thumb', 100 / (last + 1) + '%');
+    move(selected, false);
+  }
+  prev.addEventListener('click', () => move(selected - 1));
+  next.addEventListener('click', () => move(selected + 1));
+  slider.addEventListener('input', () => move(slider.valueAsNumber));
+  let timer;
   rail.addEventListener('scroll', () => {
-    clearTimeout(swipeTimer);
-    swipeTimer = setTimeout(() => {
-      if (!mobile.matches) return;
-      const left = rail.getBoundingClientRect().left;
-      const nearest = portraits.reduce((best, p, i) => Math.abs(p.getBoundingClientRect().left - left) < Math.abs(portraits[best].getBoundingClientRect().left - left) ? i : best, 0);
-      selectExpert(nearest);
-    }, 140);
-  }, {passive: true});
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const distance = rail.scrollWidth - rail.clientWidth;
+      if (distance > 0) update(Math.round(rail.scrollLeft * last / distance));
+    }, 120);
+  }, {passive:true});
+  mobile.addEventListener('change', layout);
+  layout();
 }
