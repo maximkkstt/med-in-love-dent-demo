@@ -9,7 +9,7 @@
 .experts-intro:hover { text-decoration:underline; text-underline-offset:4px; }
 .experts-stage { position:relative; isolation:isolate; overflow:hidden; border-radius:24px 24px 0 0; }
 .experts-stage::before { content:""; position:absolute; inset:0 0 20%; border-radius:24px; background:radial-gradient(ellipse at 50% 0%,#f7f8f9,#e1e3e6 72%,#d4d7db); z-index:-1; }
-.expert-portraits { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3%; padding-inline:4%; }
+.expert-portraits { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:2%; padding-inline:2.5%; }
 .badge-size { container-type:inline-size; display:flow-root; }
 .expert-portrait { min-width:0; display:block; }
 .id-badge {

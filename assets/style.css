@@ -395,3 +395,23 @@
   .team-grid:has(> :nth-child(4)) { grid-template-columns:repeat(4,minmax(0,1fr)); }
   .team-grid:has(> :nth-child(4)) .team-caption h3 { font-size:clamp(20px,1.75vw,29px); }
 }
+@media (min-width:761px) {
+  .team-grid:has(> :nth-child(5)) {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    --card-gap:clamp(8px,1vw,16px);
+    gap:var(--card-gap);
+  }
+  .team-grid:has(> :nth-child(5)) .team-card {
+    width:calc((100% - 2 * var(--card-gap)) / 3);
+  }
+}
+@media (min-width:1200px) {
+  .team-grid:has(> :nth-child(5)) .team-card {
+    width:calc((100% - 4 * var(--card-gap)) / 5);
+    aspect-ratio:3/4;
+  }
+  .team-grid:has(> :nth-child(5)) .team-caption { padding:clamp(12px,1vw,18px); }
+  .team-grid:has(> :nth-child(5)) .team-caption h3 { font-size:clamp(20px,1.6vw,25px); }
+}
